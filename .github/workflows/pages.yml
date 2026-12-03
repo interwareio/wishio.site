@@ -38,6 +38,9 @@ jobs:
       - name: Add SPA fallback
         run: cp frontend/build/index.html frontend/build/404.html
 
+      - name: Add direct privacy policy entry
+        run: install -D frontend/build/index.html frontend/build/privacy/index.html
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
