@@ -1,5 +1,14 @@
-Source: Wishio App Store Connect artwork supplied by the owner.
-Original directory: Documents/Interware/Wishio/AppStore Connect/
+Current website artwork: Wishio Fastlane App Store screenshots from the November 30, 2026 release.
+Source directory: wishio-app/frontend/fastlane/screenshots/{en-US,es-MX}/
+Current website files are JPEG conversions at quality 85: iPhone images at 800px wide
+and the English iPad image at 1100px wide. The original screenshots were not modified.
+
+Mapping:
+reminders = 01_iphone_home.png; greetings = 02_iphone_card.png;
+gifts = 05_iphone_gifts.png; wishlists = 08_iphone_wishlist.png;
+celebrate = 06_iphone_celebrations.png; ipad = en-US/01_ipad_home.png.
+
+Previous artwork retained as WebP files; the website currently references the JPEG files.
 
 English/Spanish iPhone artwork: en_iPhone/image{1,2,3,4,5}_fixed.png
 and es_iPhone/image{1,2,3,4,5}_es.png.

@@ -41,6 +41,9 @@ jobs:
       - name: Add direct privacy policy entry
         run: install -D frontend/build/index.html frontend/build/privacy/index.html
 
+      - name: Add direct terms and conditions entry
+        run: install -D frontend/build/index.html frontend/build/terms-and-conditions/index.html
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
