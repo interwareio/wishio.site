@@ -46,3 +46,17 @@ test('mobile navigation closes on selection and store and legal links remain ava
   expect(container.querySelector('a[href="/privacy"]')).not.toBeNull();
   expect(container.querySelector('a[href="/terms-and-conditions"]')).not.toBeNull();
 });
+test('every landing language has complete copy and its own artwork', () => {
+  const { landingCopy, LANDING_LANGUAGES } = require('../../i18n/landingCopy');
+  expect(LANDING_LANGUAGES).toEqual(['en', 'es', 'pt', 'fr', 'de', 'it', 'ja', 'ko', 'zh', 'ar', 'hi']);
+  const keys = Object.keys(landingCopy.en).sort();
+  LANDING_LANGUAGES.forEach(code => {
+    expect(Object.keys(landingCopy[code]).sort()).toEqual(keys);
+    expect(landingCopy[code].panels.map(p => p.image)).toEqual(landingCopy.en.panels.map(p => p.image));
+  });
+  const select = container.querySelector('select');
+  expect([...select.options].map(o => o.value)).toEqual(LANDING_LANGUAGES);
+  act(() => { select.value = 'ar'; select.dispatchEvent(new Event('change', { bubbles: true })); });
+  expect(container.querySelector('.poster-front').getAttribute('src')).toBe('/screenshots/current/ar/reminders.webp');
+  expect(document.documentElement.dir).toBe('rtl');
+});

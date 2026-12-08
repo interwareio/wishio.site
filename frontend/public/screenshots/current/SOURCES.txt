@@ -1,5 +1,7 @@
 Current website artwork: Wishio Fastlane App Store screenshots (post-revamp set, captured November 30, 2026).
-Source directory: wishio-app/frontend/fastlane/screenshots/{en-US,es-MX}/
+Source directory: wishio-app/frontend/fastlane/screenshots/<locale>/
+Website folder <- Fastlane locale: en<-en-US, es<-es-MX, pt<-pt-BR, fr<-fr-FR, de<-de-DE, it<-it,
+ja<-ja, ko<-ko, zh<-zh-Hans, ar<-ar-SA, hi<-hi.
 Converted to WebP at quality 85: iPhone images 800px wide, English iPad image 1100px wide.
 The original screenshots were not modified.
 

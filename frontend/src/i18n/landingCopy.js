@@ -1,4 +1,6 @@
-export const landingCopy = {
+import { landingCopyMore } from './landingCopyMore';
+
+const baseCopy = {
   en: {
     nav: ['Discover', 'The app', 'Questions'], download: 'Get Wishio', eyebrow: 'FOR THE PEOPLE WHO MATTER',
     title: 'Remember the date.', highlight: 'Make their day.',
@@ -20,7 +22,7 @@ export const landingCopy = {
     details: [['Make it yours', 'Choose color themes and a light or dark appearance.'], ['Your language, your words', 'The app supports 16 languages for more personal moments.'], ['Start on your device', 'Local-first features, with optional cloud sync through Wishio Pro.']],
     faqLabel: 'GOOD TO KNOW', faqTitle: 'A few things you might be wondering.',
     faqs: [ ['Is Wishio free?', 'Wishio is free to download, with optional in-app purchases. Check the App Store for the features and subscription options available in your region.'], ['Which devices can I use?', 'Wishio is available for iPhone and iPad, and for Macs with Apple silicon. See the App Store for system requirements. Android is coming soon.'], ['What can I do beyond birthday reminders?', 'Create wishlists, save gift ideas, make AI-assisted greeting cards and organize celebrations with invitations, guests and tasks.'], ['Can I share a wishlist?', 'Yes. Create a wishlist in the app and share its public link so others can see your gift ideas.'], ['Does everything stay on my device?', 'Wishio includes local-first features. Optional cloud sync, public wishlists and AI features use online services. See the privacy policy for details.'] ],
-    ctaLabel: 'MAKE THE NEXT MOMENT COUNT', ctaTitle: 'A date on the calendar.', ctaHighlight: 'A smile in real life.', ctaBody: 'Start with the next person you want to celebrate.', scan: 'Scan to download', privacy: 'Privacy policy', terms: 'Terms of service', contact: 'Say hello', by: 'A little thought, by', rights: 'All rights reserved.', menu: 'Open navigation', close: 'Close navigation', language: 'Language', galleryHint: 'Swipe to explore',
+    ctaLabel: 'MAKE THE NEXT MOMENT COUNT', ctaTitle: 'A date on the calendar.', ctaHighlight: 'A smile in real life.', ctaBody: 'Start with the next person you want to celebrate.', scan: 'Scan to download', privacy: 'Privacy policy', terms: 'Terms of service', contact: 'Say hello', by: 'A little thought, by', rights: 'All rights reserved.', menu: 'Open navigation', close: 'Close navigation', language: 'Language', galleryHint: 'Swipe to explore', skip: 'Skip to content', mainNav: 'Main', legalNav: 'Legal', ipadAlt: 'Wishio on iPad: calendar and upcoming events',
   },
   es: {
     nav: ['Descubre', 'La app', 'Preguntas'], download: 'Descarga Wishio', eyebrow: 'CUMPLEAÑOS, REGALOS Y PLANES EN UNA APP',
@@ -42,6 +44,10 @@ export const landingCopy = {
     details: [['Hazla tuya', 'Elige temas de color y una apariencia clara u oscura.'], ['Tu idioma, tus palabras', 'Usa Wishio en tu idioma: tienes 16 para elegir.'], ['Empieza en tu dispositivo', 'Funciones locales y sincronización opcional con Wishio Pro.']],
     faqLabel: 'BUENO SABERLO', faqTitle: 'Quizás te estás preguntando…',
     faqs: [['¿Wishio es gratis?', 'Puedes descargar Wishio gratis, con compras opcionales dentro de la app. Consulta en el App Store las funciones y suscripciones disponibles en tu región.'], ['¿En qué dispositivos funciona?', 'Wishio está disponible para iPhone, iPad y Mac con chip de Apple. Consulta los requisitos del sistema en el App Store. Android llegará próximamente.'], ['¿Qué puedo hacer además de recordar cumpleaños?', 'Crear listas de deseos, guardar ideas de regalos, hacer tarjetas con ayuda de IA y organizar celebraciones con invitaciones, invitados y tareas.'], ['¿Puedo compartir una lista de deseos?', 'Sí. Crea una lista en la app y comparte su enlace público para que otras personas puedan ver tus ideas de regalos.'], ['¿Todo queda en mi dispositivo?', 'Wishio incluye funciones que trabajan localmente. La sincronización opcional, las listas públicas y las funciones de IA utilizan servicios en línea. Consulta la política de privacidad para más información.']],
-    ctaLabel: 'EL PRÓXIMO CUMPLE YA TIENE APP', ctaTitle: 'Que llegue el cumpleaños.', ctaHighlight: 'Tú ya tienes el plan.', ctaBody: 'Descarga Wishio gratis y empieza con una fecha, una wishlist o tu próxima celebración.', scan: 'Escanea para descargar', privacy: 'Privacidad', terms: 'Términos de servicio', contact: 'Escríbenos', by: 'Creada por', rights: 'Todos los derechos reservados.', menu: 'Abrir navegación', close: 'Cerrar navegación', language: 'Idioma', galleryHint: 'Desliza para explorar',
+    ctaLabel: 'EL PRÓXIMO CUMPLE YA TIENE APP', ctaTitle: 'Que llegue el cumpleaños.', ctaHighlight: 'Tú ya tienes el plan.', ctaBody: 'Descarga Wishio gratis y empieza con una fecha, una wishlist o tu próxima celebración.', scan: 'Escanea para descargar', privacy: 'Privacidad', terms: 'Términos de servicio', contact: 'Escríbenos', by: 'Creada por', rights: 'Todos los derechos reservados.', menu: 'Abrir navegación', close: 'Cerrar navegación', language: 'Idioma', galleryHint: 'Desliza para explorar', skip: 'Ir al contenido', mainNav: 'Principal', legalNav: 'Legal', ipadAlt: 'Wishio en iPad: calendario y próximos eventos',
   },
 };
+
+// Languages with a landing page: each also has localized screenshots.
+export const landingCopy = { ...baseCopy, ...landingCopyMore };
+export const LANDING_LANGUAGES = Object.keys(landingCopy);
