@@ -6,17 +6,20 @@ import Landing from "./components/wishio/Landing";
 import PrivacyPolicy from "./components/wishio/PrivacyPolicy";
 import TermsAndConditions from "./components/wishio/TermsAndConditions";
 
-function App() {
+export const AppRoutes = () => (
+  <Routes>
+    <Route path="/" element={<Landing />} />
+    <Route path="/privacy" element={<PrivacyPolicy />} />
+    <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+  </Routes>
+);
+
+// `language`: set by an address such as /es/…, which also becomes the router's base.
+function App({ language, router = <BrowserRouter basename={language ? `/${language}` : undefined} /> }) {
   return (
-    <LanguageProvider>
+    <LanguageProvider initialLanguage={language}>
       <div className="App font-sans antialiased">
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Landing />} />
-            <Route path="/privacy" element={<PrivacyPolicy />} />
-            <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
-          </Routes>
-        </BrowserRouter>
+        {React.cloneElement(router, {}, <AppRoutes />)}
       </div>
     </LanguageProvider>
   );

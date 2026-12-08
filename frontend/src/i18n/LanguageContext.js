@@ -4,7 +4,7 @@ import { translations } from './translations';
 const LanguageContext = createContext();
 
 // Supported languages
-const SUPPORTED_LANGUAGES = [
+export const SUPPORTED_LANGUAGES = [
   'en', 'es', 'pt', 'fr', 'de', 'it', 'zh', 'ja', 'ko', 'ar', 'hi', 'ru', 'tr', 'nl', 'pl', 'id'
 ];
 
@@ -25,8 +25,11 @@ const getBrowserLanguage = () => {
   return 'en';
 };
 
-export const LanguageProvider = ({ children }) => {
+// `initialLanguage` comes from the address (/es/…) or, when pre-rendering, from the page being written.
+// On such an address, choosing another language goes to that language's address.
+export const LanguageProvider = ({ children, initialLanguage }) => {
   const [language, setLanguage] = useState(() => {
+    if (initialLanguage) return initialLanguage;
     try {
       const saved = window.localStorage.getItem('wishio-language');
       if (SUPPORTED_LANGUAGES.includes(saved)) return saved;
@@ -44,9 +47,15 @@ export const LanguageProvider = ({ children }) => {
     t,
     // Expose setLanguage in case needed later
     setLanguage: (lang) => {
-      if (SUPPORTED_LANGUAGES.includes(lang)) {
-        setLanguage(lang);
+      if (!SUPPORTED_LANGUAGES.includes(lang)) return;
+      if (initialLanguage) {
+        try { window.localStorage.setItem('wishio-language', lang); } catch { /* storage unavailable */ }
+        const segments = window.location.pathname.split('/').filter(Boolean);
+        if (SUPPORTED_LANGUAGES.includes(segments[0])) segments.shift();
+        window.location.assign(`/${[lang, ...segments].join('/')}/${window.location.hash}`);
+        return;
       }
+      setLanguage(lang);
     },
   };
 
