@@ -22,7 +22,10 @@ const dist = path.join(root, 'build');
 const template = readFileSync(path.join(dist, 'index.html'), 'utf8');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const url = p => site.url + p;
-const alternatesOf = page => pages.filter(p => p.group === page.group);
+// "/en/…" has the same text as "/…", so it names that address as its canonical and stays out of hreflang and the sitemap.
+const defaultPath = page => pages.find(p => p.group === page.group && !p.prefixed).path;
+for (const page of pages) if (page.prefixed && page.language === 'en') page.canonical ??= url(defaultPath(page));
+const alternatesOf = page => pages.filter(p => p.group === page.group).map(p => (p.prefixed && p.language === 'en' ? { ...p, path: defaultPath(p) } : p));
 
 for (const page of pages) {
   const { html, title, description, image = site.image, jsonLd, appStoreId = site.appStoreId } = render(page);
@@ -31,7 +34,7 @@ for (const page of pages) {
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(description)}" />`,
     `<link rel="canonical" href="${page.canonical || url(page.path)}" />`,
-    ...(alternates.length > 1 ? alternates.map(a => `<link rel="alternate" hreflang="${a.hreflang}" href="${url(a.path)}" />`) : []),
+    ...(alternates.length > 1 && !page.canonical ? alternates.map(a => `<link rel="alternate" hreflang="${a.hreflang}" href="${url(a.path)}" />`) : []),
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="${esc(site.name)}" />`,
     `<meta property="og:url" content="${page.canonical || url(page.path)}" />`,
